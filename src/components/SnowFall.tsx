@@ -6,7 +6,9 @@ type Snowflake = {
   x: number;
   y: number;
   radius: number;
-  speed: number;
+  velocityY: number;
+  gravity: number;
+  terminalVelocity: number;
   drift: number;
   phase: number;
   opacity: number;
@@ -148,7 +150,9 @@ export default function SnowFall() {
           x: Math.random() * width,
           y: -3,
           radius: 1 + Math.random() * 2.2,
-          speed: 24 + Math.random() * 50,
+          velocityY: 4 + Math.random() * 10,
+          gravity: 22 + Math.random() * 24,
+          terminalVelocity: 65 + Math.random() * 35,
           drift: -9 + Math.random() * 18,
           phase: Math.random() * Math.PI * 2,
           opacity: 0.55 + Math.random() * 0.45,
@@ -160,7 +164,11 @@ export default function SnowFall() {
       drawSnow();
 
       flakes = flakes.filter((flake) => {
-        flake.y += flake.speed * delta;
+        flake.velocityY = Math.min(
+          flake.velocityY + flake.gravity * delta,
+          flake.terminalVelocity,
+        );
+        flake.y += flake.velocityY * delta;
         flake.x +=
           (flake.drift + Math.sin(time / 850 + flake.phase) * 9) * delta;
 
