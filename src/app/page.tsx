@@ -1,6 +1,7 @@
 import Link from 'next/link';
 
 import SplashCursor from '@/components/SplashCursor';
+import SnowFall from '@/components/SnowFall';
 
 export default function Home() {
   return (
@@ -32,6 +33,7 @@ export default function Home() {
         intro
         contained={false}
       />
+      <SnowFall />
     </div>
   );
 }
